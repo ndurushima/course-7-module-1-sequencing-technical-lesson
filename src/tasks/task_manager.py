@@ -22,3 +22,6 @@ project_tasks = task_generator(tasks, "project")
 
 # Retrieving tasks lazily
 print(next(project_tasks))  # Output: 'Finish project'
+
+filtered_tasks = [task for task in tasks if "project" in task.lower()]
+print("\nUpdated To-Do List:", filtered_tasks)
