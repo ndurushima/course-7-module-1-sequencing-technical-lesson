@@ -1,16 +1,24 @@
-class TaskManager:
-    def __init__(self, tasks):
-        self.tasks = tasks
+tasks = ["Buy groceries", "Finish project", "Call mom", "Send email", "Clean room"]
 
-    def display_tasks(self):
-        """Displays the list of tasks."""
-        for idx, task in enumerate(self.tasks, 1):
-            print(f"{idx}. {task}")
+def display_tasks(task_list):
+    print("\nCurrent To-Do List:")
+    for index, task in enumerate(task_list, start=1):
+        print(f"{index}. {task}")
 
-    def filter_tasks(self, keyword):
-        """Placeholder for filtering tasks (students will implement)."""
-        print(f"\nFiltering for '{keyword}' is not yet implemented.")
+display_tasks(tasks)
 
-    def task_generator(self, keyword):
-        """Placeholder for generator-based filtering (students will implement)."""
-        print(f"\nLazy evaluation for '{keyword}' is not yet implemented.")
+def filter_tasks(task_list, keyword):
+    filtered = [task for task in task_list if keyword.lower() in task.lower()]
+    print(f"\nTasks matching '{keyword}':")
+    display_tasks(filtered)
+
+filter_tasks(tasks, "project")
+
+def task_generator(task_list, keyword):
+    return (task for task in task_list if keyword.lower() in task.lower())
+
+# Creating a generator for "project" tasks
+project_tasks = task_generator(tasks, "project")
+
+# Retrieving tasks lazily
+print(next(project_tasks))  # Output: 'Finish project'
